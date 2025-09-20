@@ -1,0 +1,26 @@
+<% layout('/layouts/boilerplate') %>
+<body>
+    <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1">
+        <% for( let tour of tourist) { %>
+            <!-- <a href="/tourists/<%= tour._id %>"> -->
+                <div class="card col">
+                    <img src="<%= tour.image %>" class="card-img-top g-4" alt="..." width="100%" height="100%"/>
+                    <!-- <div class="card-img-overlay">Nikhil</div> -->
+                    <div class="card-body">
+                        <p class="card-text">
+                            <%= tour.title %><br/>
+                            Price: $<%= tour.price %><br/>
+                            <!-- <%= tour.description %><br/> -->                
+                        </p>
+                        <button  class="btn btn-primary"><a href="/tourists/<%= tour._id %>/edit">Edit</a></button>
+                        <button  class="btn btn-primary"><a href="/tourists/<%= tour._id %>">View</a></button>
+                        <form method="POST" action="/tourists/<%= tour._id %>?_method=DELETE">
+                            <button type="submit"  class="btn btn-primary">Delete</button>
+                        </form>
+                    </div>
+                </div>
+            <!-- </a> -->
+        <% } %>
+        
+    </div>
+</body>
